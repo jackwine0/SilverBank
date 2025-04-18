@@ -1,0 +1,56 @@
+/* src/global.css */
+@import "tailwindcss";
+/* src/global.css */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@300..700&display=swap');
+
+:root {
+  /* Modern color palette */
+  --primary: 59 130 246;    /* #3b82f6 */
+  --primary-dark: 37 99 235; /* #2563eb */
+  --secondary: 100 116 139; /* #64748b */
+  --accent: 234 179 8;      /* #eab308 */
+  --background: 248 250 252; /* #f8fafc */
+  --surface: 255 255 255;   /* #ffffff */
+  --text: 15 23 42;         /* #0f172a */
+  --text-muted: 71 85 105;  /* #475569 */
+}
+
+/* Base styles */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: rgb(var(--background));
+  color: rgb(var(--text));
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Figtree', sans-serif;
+  font-weight: 600;
+  color: rgb(var(--text));
+}
+
+/* Components */
+.card {
+  background-color: rgb(var(--surface));
+  border-radius: 0.75rem;
+  border: 1px solid rgb(var(--secondary) / 0.1);
+  box-shadow: 0 1px 3px rgb(var(--text) / 0.1);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 6px rgb(var(--text) / 0.1);
+}
+
+.btn-primary {
+  background-color: rgb(var(--primary));
+  color: white;
+  padding: 0.625rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: rgb(var(--primary-dark));
+}
