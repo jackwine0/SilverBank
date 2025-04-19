@@ -8,7 +8,7 @@ const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
-    { path: '/dashboard', icon: '🏠', label: 'Dashboard' },
+    { path: '/dashboard', icon: '🏠', label: 'Home' },
     { path: '/transactions', icon: '💸', label: 'Transactions' },
     { path: '/transfer', icon: '↗️', label: 'Transfer Funds' },
     { path: '/settings', icon: '⚙️', label: 'Settings' },

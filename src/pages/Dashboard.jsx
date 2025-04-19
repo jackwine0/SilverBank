@@ -1,9 +1,29 @@
-import React from 'react'
+// Dashboard.jsx
+import React from 'react';
+import Header from '../components/Header';
+import TotalBalance from '../components/TotalBalance';
 
 const Dashboard = () => {
-  return (
-    <div>Dashboard</div>
-  )
-}
+  const loggedIn = { firstname: "John", lastname: "Doe" };
 
-export default Dashboard
+  return (
+    <div>
+      <Header 
+        type="user"  // or "greeting" if you prefer
+        user={`${loggedIn.firstname} ${loggedIn.lastname}`}
+        subtitle="Manage your account and transactions"
+      />
+
+
+      <TotalBalance
+      accounts={[]}
+      TotalBalance={1000} // Example value, replace with actual data
+      TotalBanks={5} // Example value, replace with actual data
+      
+      
+      />
+    </div>
+  );
+};
+
+export default Dashboard;
