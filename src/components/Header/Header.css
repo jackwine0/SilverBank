@@ -1,0 +1,47 @@
+/* Using your color scheme variables */
+.header-container {
+    text-align: left;
+    padding: 1.5rem 0; /* 24px */
+  }
+  
+  .header-title {
+    font-size: 1.5rem; /* 24px */
+    font-weight: 600;
+    color: #1A1A1A; /* Your text color */
+    margin: 0;
+  }
+  
+  .header-subtitle {
+    color: rgba(26, 26, 26, 0.6); /* 60% opacity of your text color */
+    margin-top: 0.25rem; /* 4px */
+    font-size: 0.875rem; /* 14px */
+  }
+  
+  .header-greeting {
+    font-size: 1.5rem; /* 24px */
+    font-weight: 600;
+    color: #1A1A1A; /* Your text color */
+    margin: 0;
+  }
+  
+  /* If you want to use CSS variables (recommended) */
+  :root {
+    --text-primary: #1A1A1A;
+    --text-secondary: rgba(26, 26, 26, 0.6);
+    --spacing-md: 1.5rem;
+    --spacing-xs: 0.25rem;
+  }
+  
+  /* Alternative with variables */
+  .header-container {
+    padding: var(--spacing-md) 0;
+  }
+  
+  .header-title, .header-greeting {
+    color: var(--text-primary);
+  }
+  
+  .header-subtitle {
+    color: var(--text-secondary);
+    margin-top: var(--spacing-xs);
+  }

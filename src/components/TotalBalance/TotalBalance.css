@@ -1,0 +1,55 @@
+/* Using your exact color scheme */
+.total-balance-container {
+    display: flex;
+    gap: 1rem; /* 16px */
+    padding: 1.5rem; /* 24px */
+    background-color: #F7F9FA;
+    border-radius: 0.5rem; /* 8px */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border: 1px solid #C0C0C0;
+    margin: 0 auto;
+  }
+  
+  .chart-container {
+    width: 25%;
+  }
+  
+  .text-content {
+    width: 55%;
+    padding-left: 1rem; /* 16px */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .bank-count {
+    margin-bottom: 1.5rem; /* 24px */
+  }
+  
+  .bank-count h2 {
+    font-size: 1.25rem; /* 20px */
+    font-weight: 600;
+    color: #1A1A1A;
+  }
+  
+  .bank-count p {
+    color: rgba(26, 26, 26, 0.8);
+  }
+  
+  .balance-info {
+    border-top: 1px solid #C0C0C0;
+    padding-top: 1.5rem; /* 24px */
+  }
+  
+  .balance-label {
+    font-size: 0.875rem; /* 14px */
+    font-weight: 500;
+    color: rgba(26, 26, 26, 0.8);
+  }
+  
+  .balance-amount {
+    font-size: 2.25rem; /* 36px */
+    font-weight: 700;
+    color: #1F2A44;
+    margin-top: 0.5rem; /* 8px */
+  }

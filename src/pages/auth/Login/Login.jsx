@@ -1,7 +1,7 @@
-// pages/auth/Login.jsx
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { toast } from 'react-toastify'; // Optional for notifications
+import { toast } from 'react-toastify';
+import './Login.css';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -23,21 +23,18 @@ const Login = () => {
     e.preventDefault();
     setIsLoading(true);
 
-    // Mock authentication - replace with real API call
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
       
-      // Basic validation
       if (!credentials.email || !credentials.password) {
         throw new Error('Please fill all fields');
       }
 
-      // Mock successful login
-      localStorage.setItem('isAuthenticated', 'true'); // Store auth state
-      localStorage.setItem('userEmail', credentials.email); // Store user data
+      localStorage.setItem('isAuthenticated', 'true');
+      localStorage.setItem('userEmail', credentials.email);
       
       toast.success('Login successful!');
-      navigate('/dashboard'); // Redirect to dashboard
+      navigate('/dashboard');
       
     } catch (error) {
       toast.error(error.message || 'Login failed');
@@ -47,13 +44,13 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center ">
-      <div className=" p-8 rounded-lg shadow-md w-96">
-        <h1 className="text-2xl font-bold mb-6 text-center">Bank Login</h1>
+    <div className="login-container">
+      <div className="login-form">
+        <h1 className="login-title">Bank Login</h1>
         
         <form onSubmit={handleSubmit}>
-          <div className="mb-4">
-            <label htmlFor="email" className="block text-sm font-medium mb-1">
+          <div className="form-group">
+            <label htmlFor="email" className="form-label">
               Email
             </label>
             <input
@@ -62,13 +59,13 @@ const Login = () => {
               name="email"
               value={credentials.email}
               onChange={handleChange}
-              className="w-full p-2 border rounded focus:ring-2 focus:ring-blue-500"
+              className="form-input"
               required
             />
           </div>
           
-          <div className="mb-6">
-            <label htmlFor="password" className="block text-sm font-medium mb-1">
+          <div className="form-group">
+            <label htmlFor="password" className="form-label">
               Password
             </label>
             <input
@@ -77,7 +74,7 @@ const Login = () => {
               name="password"
               value={credentials.password}
               onChange={handleChange}
-              className="w-full p-2 border rounded focus:ring-2 focus:ring-blue-500"
+              className="form-input"
               required
             />
           </div>
@@ -85,9 +82,7 @@ const Login = () => {
           <button
             type="submit"
             disabled={isLoading}
-            className={`w-full py-2 px-4 rounded text-white font-medium ${
-              isLoading ? 'bg-blue-400' : 'bg-blue-600 hover:bg-blue-700'
-            }`}
+            className="submit-button"
           >
             {isLoading ? 'Logging in...' : 'Sign In'}
           </button>

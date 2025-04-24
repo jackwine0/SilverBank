@@ -1,8 +1,8 @@
 // App.jsx
 import { Routes, Route } from 'react-router-dom'
 import LandingPage from './pages/LandingPage'
-import Login from './pages/auth/Login'
-import Signup from './pages/auth/Signup'
+import Login from './pages/auth/Login/Login'
+import Signup from './pages/auth/Signup/Signup'
 import DashboardLayout from './layouts/DashboardLayout'
 import Dashboard from './pages/Dashboard'
 import Transactions from './pages/Transactions';

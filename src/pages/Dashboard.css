@@ -1,0 +1,18 @@
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+  }
+  
+  .main-content {
+    flex: 1;
+    padding: 20px;
+    margin-right: 300px; /* Match sidebar width */
+  }
+  
+  /* Adjust for mobile */
+  @media (max-width: 768px) {
+    .main-content {
+      margin-right: 0;
+      width: 100%;
+    }
+  }

@@ -1,0 +1,200 @@
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: #f7f9fa;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #6A0DAD;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 99;
+    transition: transform 0.3s ease, width 0.3s ease;
+    overflow-x: hidden;
+  }
+  
+  .sidebar.closed {
+    width: 80px;
+  }
+  
+  .sidebar.mobile {
+    transform: translateX(-100%);
+    z-index: 100;
+  }
+  
+  .sidebar.mobile.open {
+    transform: translateX(0);
+    width: 250px;
+  }
+  
+  .sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid #6A0DAD;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 70px;
+  }
+  
+  .sidebar-logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  
+  .sidebar.closed .sidebar-logo {
+    width: 25px;
+    height: 25px;
+  }
+  
+  .sidebar-brand {
+    font-weight: 600;
+    font-size: 18px;
+    white-space: nowrap;
+  }
+  
+  .sidebar-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+    padding: 16px;
+  }
+  
+  .sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .sidebar-nav li {
+    margin-bottom: 8px;
+  }
+  
+  .sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    color: #1a1a1a;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  
+  .sidebar-nav a.active {
+    background-color: #6A0DAD;
+    color: white;
+  }
+  
+  .sidebar-nav a.active .sidebar-icon {
+    color: white;
+  }
+  
+  .sidebar-nav a:hover:not(.active) {
+    background-color: rgba(106, 13, 173, 0.1);
+  }
+  
+  .sidebar-icon {
+    font-size: 20px;
+    color: #1a1a1a;
+    transition: color 0.2s ease;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .sidebar-footer {
+    border-top: 1px solid #6A0DAD;
+    padding-top: 16px;
+  }
+  
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 8px;
+  }
+  
+  .logout-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    color: #1a1a1a;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  
+  .logout-button:hover {
+    background-color: #6A0DAD;
+    color: white;
+  }
+  
+  .logout-button:hover .sidebar-icon {
+    color: white;
+  }
+
+  /* ... (keep all existing styles) ... */
+
+/* Mobile hamburger button */
+.sidebar-hamburger {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 100;
+    background: #6A0DAD;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px;
+    cursor: pointer;
+    display: none;
+  }
+  
+  /* Mobile close button (positioned top-right) */
+  .sidebar-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 101;
+    background: transparent;
+    color: #1a1a1a;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+  }
+  
+  .sidebar.mobile {
+    transform: translateX(-100%);
+    z-index: 100;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .sidebar.mobile.open {
+    transform: translateX(0);
+    width: 280px; /* Slightly wider for better mobile experience */
+  }
+  
+  @media (max-width: 768px) {
+    .sidebar-hamburger {
+      display: block;
+    }
+    
+    /* Remove overlay styles since we're not using it anymore */
+  }
+  
+  /* Make sure links close sidebar on mobile */
+  @media (max-width: 768px) {
+    .sidebar-nav a {
+      padding: 15px 12px;
+    }
+  }
