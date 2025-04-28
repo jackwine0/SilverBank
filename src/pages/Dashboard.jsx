@@ -1,43 +1,60 @@
 import React from 'react';
+import { useOutletContext } from 'react-router-dom';
 import Header from '../components/Header/Header';
 import TotalBalance from '../components/TotalBalance/TotalBalance';
 import RightSidebar from '../components/RightSidebar/RightSidebar';
-import { mockUser } from '../mockData';
+import TransactionList from './Transactions';
 import './Dashboard.css';
 
 const Dashboard = () => {
+  // Get all user data from parent layout
+  const { userData } = useOutletContext();
+  const { fullData } = userData;
+  
+  // Extract needed data with defaults
   const {
-    fullName,
-    email,
-    banks: linkedBanks,
-    transactions: transactionHistory = []
-  } = mockUser;
+    firstName = '',
+    lastName = '',
+    banks = [],
+    transactions = []
+  } = fullData;
 
-  const totalBalance = linkedBanks.reduce((acc, bank) => acc + bank.balance, 0);
-  const recentTransactions = transactionHistory.slice(0, 5);
+  const fullName = `${firstName} ${lastName}`.trim() || userData.name;
+  const email = userData.email || '';
+  const totalBalance = banks.reduce((acc, bank) => acc + (Number(bank.balance) || 0), 0);
+  const recentTransactions = transactions?.slice(0, 5) || [];
 
   return (
     <div className="dashboard-container">
       <div className="main-content">
         <Header
           type="user"
-          user={fullName} // Updated to use fullName from mockUser
+          user={fullName}
           subtitle="Manage your account and transactions"
         />
-
+        
         <TotalBalance
-          accounts={linkedBanks} // Ensuring correct prop for accounts
-          totalBalance={totalBalance} // Fixed to use camelCase for props
-          totalBanks={linkedBanks.length} // Fixed to use camelCase for props
+          accounts={banks}
+          totalBalance={totalBalance}
+          totalBanks={banks.length}
         />
-
-       
+        
+        {recentTransactions.length > 0 ? (
+          <div className="recent-transactions">
+            <h2>Recent Transactions</h2>
+            <TransactionList transactions={recentTransactions} />
+          </div>
+        ) : (
+          <div className="no-transactions">
+            <p>No recent transactions to display.</p>
+          </div>
+        )}
       </div>
-
+      
       <RightSidebar
-        user={fullName} // Updated to use fullName from mockUser
-        mail={email} // Updated to use email from mockUser
-        banks={linkedBanks}
+        user={fullName}
+        mail={email}
+        banks={banks}
       />
     </div>
   );

@@ -1,28 +1,38 @@
 .dashboard-layout {
-    display: flex;
-    min-height: 100vh;
-    position: relative;
-    background-color: #F7F9FA;
-  }
-  
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  background-color: #F7F9FA;
+}
+
+/* Main content area */
+.dashboard-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  transition: margin-left 0.3s ease;
+  width: 100%;
+}
+
+/* Desktop styles - sidebar pushes content */
+@media (min-width: 769px) {
   .dashboard-main {
-    flex: 1;
-    overflow-y: auto;
-    padding: 24px;
     margin-left: 250px; /* Default sidebar width */
-    transition: margin-left 0.3s ease;
   }
   
   .dashboard-main.sidebar-closed {
-    margin-left: 80px; /* Collapsed sidebar width */
-  }
-  
-  /* Mobile styles */
-  .dashboard-main.mobile-view {
     margin-left: 0;
-    padding-top: 60px;
   }
-  
+}
+
+/* Mobile styles - sidebar overlays content */
+@media (max-width: 768px) {
+  .dashboard-main {
+    margin-left: 0;
+    padding-top: 60px; /* Space for mobile header */
+  }
+
+  /* Overlay when sidebar is open */
   .sidebar-overlay {
     position: fixed;
     top: 0;
@@ -33,28 +43,135 @@
     z-index: 98;
     display: none;
   }
-  
-  /* Show overlay when sidebar is open on mobile */
-  .dashboard-layout .sidebar.mobile.open + .sidebar-overlay {
+
+  .sidebar-overlay.visible {
     display: block;
   }
-  
-  .sidebar-toggle {
-    position: fixed;
-    top: 10px;
-    left: 10px;
-    z-index: 100;
-    background: #6A0DAD;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    padding: 8px;
-    cursor: pointer;
-    display: none;
+}
+
+/* Loading state styles */
+.dashboard-loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+  background-color: #f9fafb;
+  gap: 16px;
+}
+
+/* Error state styles */
+.dashboard-error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+  background-color: #f9fafb;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Mobile header/toggle button */
+.mobile-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: white;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-header {
+    display: flex;
   }
-  
-  @media (max-width: 768px) {
-    .sidebar-toggle {
-      display: block;
-    }
+}
+
+.hamburger-button {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: #1A1A1A;
+}
+
+/* Loading state styles */
+.dashboard-loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+  background-color: #f9fafb;
+  gap: 16px;
+}
+
+.dashboard-loading p {
+  color: #1A1A1A;
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Spinner animation */
+.loading-spinner {
+  color: #6A0DAD;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
   }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error state styles */
+.dashboard-error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+  background-color: #f9fafb;
+  padding: 20px;
+  text-align: center;
+}
+
+.dashboard-error h3 {
+  color: #ef4444;
+  margin-bottom: 12px;
+}
+
+.dashboard-error p {
+  color: #1a1a1a;
+  margin-bottom: 24px;
+}
+
+.retry-button {
+  background-color: #6A0DAD;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.retry-button:hover {
+  background-color: #6A0DAD;
+}

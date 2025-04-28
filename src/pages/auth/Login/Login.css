@@ -1,75 +1,317 @@
-/* Using your color scheme */
+/* Login.css */
+:root {
+  --primary: #C0C0C0;
+  --accent1: #1F2A44;
+  --accent2: #6A0DAD;
+  --background: #F7F9FA;
+  --text: #1A1A1A;
+  --error: #E53E3E;
+  --success: #38A169;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--background);
+  padding: 20px;
+}
+
 .login-container {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #F7F9FA; /* Your background color */
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  height: 700px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.login-form-section {
+  flex: 1;
+  padding: 60px;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  align-items: center;
+}
+
+.form-header {
+  margin-bottom: 40px;
+  margin-right: 100px;
+}
+
+.logo-brand {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  margin-right: 12px;
+}
+
+.brand-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent1);
+}
+
+.header-text h2 {
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.header-text p {
+  color: #666;
+  font-size: 16px;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 400px;
+}
+
+.input-group {
+  margin-bottom: 25px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent1);
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: all 0.2s;
+  background-color: var(--background);
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 2px rgba(106, 13, 173, 0.1);
+}
+
+.input-group input.error {
+  border-color: var(--error);
+}
+
+.error-message {
+  color: var(--error);
+  font-size: 13px;
+  margin-top: 5px;
+  display: block;
+}
+
+.password-input {
+  position: relative;
+}
+
+.password-input input {
+  padding-right: 40px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+}
+
+.toggle-password:hover {
+  color: var(--accent2);
+}
+
+.form-options {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 30px;
+}
+
+.forgot-password {
+  color: var(--accent2);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.submit-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(31, 42, 68, 0.2);
+}
+
+.submit-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.signup-redirect {
+  text-align: center;
+  margin-top: 24px;
+  color: #666;
+  font-size: 15px;
+}
+
+.signup-link {
+  background: none;
+  border: none;
+  color: var(--accent2);
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-size: 15px;
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+}
+
+.login-hero-section {
+  flex: 1;
+  background: linear-gradient(135deg, var(--background), var(--primary), var(--accent1), var(--accent2));
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: white;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
+}
+
+.hero-text h3 {
+  font-size: 32px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.hero-text p {
+  font-size: 18px;
+  opacity: 0.9;
+  margin-bottom: 40px;
+}
+
+.hero-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.feature-icon {
+  width: 24px;
+  height: 24px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.hero-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .login-container {
+    flex-direction: column;
+    height: auto;
   }
   
-  .login-form {
-    background-color: white;
-    padding: 2rem;
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    width: 24rem;
-    max-width: 100%;
+  .login-hero-section {
+    display: none;
   }
   
-  .login-title {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #1A1A1A; /* Your text color */
-    text-align: center;
-    margin-bottom: 1.5rem;
+  .login-form-section {
+    padding: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-form-section {
+    padding: 30px 20px;
   }
   
-  .form-group {
-    margin-bottom: 1rem;
+  .form-header {
+    margin-bottom: 30px;
   }
   
-  .form-label {
-    display: block;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: #1A1A1A;
-    margin-bottom: 0.5rem;
+  .header-text h2 {
+    font-size: 24px;
   }
-  
-  .form-input {
-    width: 100%;
-    padding: 0.5rem;
-    border: 1px solid #C0C0C0; /* Your silver color */
-    border-radius: 0.25rem;
-    font-size: 0.875rem;
-  }
-  
-  .form-input:focus {
-    outline: none;
-    border-color: #1F2A44; /* Your navy color */
-    box-shadow: 0 0 0 2px rgba(31, 42, 68, 0.2); /* navy with opacity */
-  }
-  
-  .submit-button {
-    width: 100%;
-    padding: 0.5rem 1rem;
-    border-radius: 0.25rem;
-    font-weight: 500;
-    font-size: 0.875rem;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
-  
-  .submit-button:disabled {
-    background-color: #C0C0C0; /* silver */
-    cursor: not-allowed;
-  }
-  
-  .submit-button:not(:disabled) {
-    background-color: #1F2A44; /* navy */
-    color: white;
-  }
-  
-  .submit-button:not(:disabled):hover {
-    background-color: #152238; /* darker navy */
-  }
+}

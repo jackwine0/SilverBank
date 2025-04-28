@@ -5,7 +5,7 @@
     color: #1a1a1a;
     display: flex;
     flex-direction: column;
-    border-right: 1px solid #6A0DAD;
+    border-right: 1px solid #c0c0c0;
     position: fixed;
     left: 0;
     top: 0;
@@ -30,11 +30,16 @@
   
   .sidebar-header {
     padding: 20px;
-    border-bottom: 1px solid #6A0DAD;
+    border-bottom: 1px solid #c0c0c0;
     display: flex;
     align-items: center;
     gap: 12px;
     min-height: 70px;
+  }
+
+  .sidebar-header img{
+border-radius: 50%;
+border: 1px solid #c0c0c0;
   }
   
   .sidebar-logo {
@@ -137,6 +142,7 @@
   .logout-button:hover {
     background-color: #6A0DAD;
     color: white;
+    width: 100%;
   }
   
   .logout-button:hover .sidebar-icon {

@@ -20,7 +20,7 @@ const RightSidebar = ({ user, mail, banks = [], isMobileVisible, onClose }) => {
         <div className="right-profile-section">
           <div className="profile-pic-container">
             <img
-              src="https://res.cloudinary.com/duicyr28v/image/upload/v1745262714/1_Bo%C3%AEte_de_r%C3%A9ception_Direct_paedjl.jpg"
+              src="https://res.cloudinary.com/duicyr28v/image/upload/v1722881594/Minimalist_Avatar_-_Illustration_wjv4wp.jpg"
               alt="profile"
               className="profile-pic"
             />

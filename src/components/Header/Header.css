@@ -1,7 +1,7 @@
 /* Using your color scheme variables */
 .header-container {
     text-align: left;
-    padding: 1.5rem 0; /* 24px */
+    padding: 0.5rem 0; /* 24px */
   }
   
   .header-title {
@@ -13,7 +13,6 @@
   
   .header-subtitle {
     color: rgba(26, 26, 26, 0.6); /* 60% opacity of your text color */
-    margin-top: 0.25rem; /* 4px */
     font-size: 0.875rem; /* 14px */
   }
   

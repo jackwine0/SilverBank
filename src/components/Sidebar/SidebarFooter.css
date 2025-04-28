@@ -1,0 +1,93 @@
+.sidebar-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #c0c0c0;
+    background-color: #f9f9f9;
+  }
+  
+  .user-details {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .user-initial {
+    width: 36px;
+    height: 36px;
+    background-color: #6c5ce7; /* or any brand color */
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  
+  .user-text {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .user-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  
+  .user-email {
+    font-size: 0.8rem;
+    color: #888;
+  }
+  
+  .logout-icon {
+    background: none;
+    border: none;
+    color: #555;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  
+  .logout-icon:hover {
+    color: maroon;
+  }
+  
+  .user-details {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    overflow: hidden;
+  }
+  
+  .user-initial {
+    background-color: #6A0DAD;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  
+  .user-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .user-name {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .user-email {
+    font-size: 0.75rem;
+    color: #666;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }

@@ -5,19 +5,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  /* Your exact color scheme */
-  --primary: #C0C0C0;        /* Silver */
-  --accent-1: #1F2A44;      /* Deep Navy */
-  --accent-2: #6A0DAD;      /* Royal Purple */
-  --background: #F7F9FA;    /* Soft White */
-  --text: #1A1A1A;         /* Black */
+  /* Core Theme Colors */
+  --primary: #C0C0C0;      /* Silver */
+  --secondary: #1F2A44;    /* Deep Navy */
+  --accent: #6A0DAD;       /* Royal Purple */
+  --neutral: #F7F9FA;      /* Soft White */
+  --base-100: #FFFFFF;     /* White */
+
+  /* States */
+  --info: #3ABFF8;
+  --success: #36D399;
+  --warning: #FBBD23;
+  --error: #F87272;
+
+  /* Text Colors */
+  --text-primary: #1A1A1A; /* Black */
 }
 
-/* Base Styles */
-body {
-  font-family: 'Inter', sans-serif;
-  background-color: var(--background);
-  color: var(--text);
-  margin: 0;
-  padding: 0;
-}
