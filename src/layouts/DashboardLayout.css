@@ -1,8 +1,9 @@
 .dashboard-layout {
   display: flex;
+  flex-direction: row;
   min-height: 100vh;
   position: relative;
-  background-color: #F7F9FA;
+  background-color: white;
 }
 
 /* Main content area */
@@ -175,3 +176,4 @@
 .retry-button:hover {
   background-color: #6A0DAD;
 }
+

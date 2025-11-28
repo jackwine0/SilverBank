@@ -29,7 +29,7 @@
   display: flex;
   width: 100%;
   max-width: 1200px;
-  height: 1000px;
+  height: 100%;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
@@ -47,7 +47,7 @@
 }
 
 .form-header {
-  margin-bottom: 40px;
+  margin-bottom: 20px;
 }
 
 .logo-brand {
@@ -323,3 +323,11 @@
     font-size: 24px;
   }
 }
+
+.plaid-link-section {
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+
+

@@ -1,11 +1,30 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import { doc, setDoc, serverTimestamp } from "firebase/firestore";
 import { FiLoader, FiEye, FiEyeOff } from "react-icons/fi";
 import Swal from "sweetalert2";
 import { auth, db } from "../../../firebase";
 import "./Signup.css";
+import { doc, setDoc, serverTimestamp } from "firebase/firestore";
+
+export const saveUserInfo = async (user, formData, dwollaCustomerId) => {
+  if (!user || !user.uid) throw new Error("Invalid user");
+
+  const userData = {
+    firstName: formData.firstName,
+    lastName: formData.lastName,
+    address: formData.address,
+    email: formData.email,
+    dob: formData.dob,
+    country: formData.country,
+    dwollaCustomerId: dwollaCustomerId || null, // 🔥 Include this
+    createdAt: serverTimestamp(),
+    profileCompleted: false,
+    uid: user.uid,
+  };
+
+  await setDoc(doc(db, "users", user.uid), userData);
+};
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -39,7 +58,8 @@ const Signup = () => {
   const validateForm = () => {
     const newErrors = {};
 
-    if (!formData.firstName.trim()) newErrors.firstName = "First name is required";
+    if (!formData.firstName.trim())
+      newErrors.firstName = "First name is required";
     if (!formData.lastName.trim()) newErrors.lastName = "Last name is required";
     if (!formData.email.trim()) {
       newErrors.email = "Email is required";
@@ -73,17 +93,7 @@ const Signup = () => {
       const { user } = userCredential;
 
       // Save user data to Firestore
-      await setDoc(doc(db, "users", user.uid), {
-        firstName: formData.firstName,
-        lastName: formData.lastName,
-        address: formData.address,
-        email: formData.email,
-        dob: formData.dob,
-        country: formData.country,
-        createdAt: serverTimestamp(),
-        profileCompleted: false, // Future use
-        uid: user.uid, // Save user's uid too
-      });
+      await saveUserInfo(user, formData);
 
       // Success alert
       await Swal.fire({
@@ -96,7 +106,6 @@ const Signup = () => {
       });
 
       navigate("/login");
-
     } catch (error) {
       console.error(error);
 
@@ -135,6 +144,8 @@ const Signup = () => {
               <p>Join our financial platform to manage your money with ease</p>
             </div>
           </div>
+
+          {/* --- PLAID LINK BUTTON --- */}
 
           {/* --- FORM --- */}
           <form onSubmit={handleSubmit} className="signup-form">
@@ -197,7 +208,9 @@ const Signup = () => {
                   <option value="ca">Canada</option>
                   <option value="ng">Nigeria</option>
                 </select>
-                {errors.country && <span className="error-message">{errors.country}</span>}
+                {errors.country && (
+                  <span className="error-message">{errors.country}</span>
+                )}
               </div>
 
               {/* Address */}
@@ -232,7 +245,9 @@ const Signup = () => {
                     {showPassword ? <FiEyeOff /> : <FiEye />}
                   </button>
                 </div>
-                {errors.password && <span className="error-message">{errors.password}</span>}
+                {errors.password && (
+                  <span className="error-message">{errors.password}</span>
+                )}
               </div>
             </div>
 
@@ -257,22 +272,6 @@ const Signup = () => {
 
         {/* --- HERO SECTION --- */}
         <div className="signup-hero-section">
-          <div className="hero-content">
-            <div className="hero-text">
-              <h3>Welcome to SilverBank</h3>
-              <p>Your trusted partner in financial growth and security</p>
-            </div>
-            <div className="hero-features">
-              {["Secure transactions", "24/7 customer support", "Competitive interest rates"].map(
-                (feature, idx) => (
-                  <div className="feature" key={idx}>
-                    <div className="feature-icon">✓</div>
-                    <span>{feature}</span>
-                  </div>
-                )
-              )}
-            </div>
-          </div>
           <div className="hero-gradient"></div>
         </div>
       </div>
@@ -281,7 +280,16 @@ const Signup = () => {
 };
 
 // Small reusable input field component
-const InputField = ({ label, name, type = "text", value, onChange, error, placeholder, fullWidth }) => (
+const InputField = ({
+  label,
+  name,
+  type = "text",
+  value,
+  onChange,
+  error,
+  placeholder,
+  fullWidth,
+}) => (
   <div className={`input-group ${fullWidth ? "full-width" : ""}`}>
     <label htmlFor={name}>{label}</label>
     <input

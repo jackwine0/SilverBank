@@ -1,20 +1,25 @@
 // src/firebase.js
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { getFirestore } from "firebase/firestore";  // Make sure this import exists
 
+// Your web app's Firebase configuration
 const firebaseConfig = {
-    apiKey: "AIzaSyDVjJtqyBZK0-G46sXt9jnDzalipsyWVUk",
-    authDomain: "silverbank-auth.firebaseapp.com",
-    projectId: "silverbank-auth",
-    storageBucket: "silverbank-auth.firebasestorage.app",
-    messagingSenderId: "208514141009",
-    appId: "1:208514141009:web:97b63c39e5d0fa82fc2170"
-  };
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
+};
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// Initialize Authentication
-export const auth = getAuth(app);
-export const db = getFirestore(app);
+// Initialize services
+const auth = getAuth(app);
+const db = getFirestore(app);  // This creates the db instance
+
+// Explicit exports
+export { auth, db };  // Must export both

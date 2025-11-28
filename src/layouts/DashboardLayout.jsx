@@ -19,13 +19,11 @@ const DashboardLayout = () => {
     error: null
   });
 
-  // Handle responsive sidebar
+  // Responsive sidebar
   useEffect(() => {
     const checkMobile = () => {
-      const mobileBreakpoint = 768;
-      const isMobileView = window.innerWidth < mobileBreakpoint;
-      setIsMobile(isMobileView);
-      setIsSidebarOpen(!isMobileView);
+      setIsMobile(window.innerWidth < 768);
+      setIsSidebarOpen(window.innerWidth >= 768);
     };
 
     checkMobile();
@@ -33,39 +31,25 @@ const DashboardLayout = () => {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Fetch and monitor auth state and user data in one effect
+  // Auth and data loading
   useEffect(() => {
-    setIsLoading(true);
-    
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       try {
-        if (user) {
-          // Basic auth data
-          const basicUserData = {
-            name: user.displayName || user.email?.split('@')[0] || 'User',
-            email: user.email || '',
-            userId: user.uid,
-            fullData: null,
-            error: null
-          };
-          
-          // Fetch additional user data from Firestore
-          try {
-            const userDoc = await getDoc(doc(db, "users", user.uid));
-            if (userDoc.exists()) {
-              basicUserData.fullData = userDoc.data();
-            }
-          } catch (firestoreError) {
-            console.error("Error fetching user data:", firestoreError);
-            basicUserData.error = "Could not load complete user profile";
-          }
-          
-          setUserData(basicUserData);
-        } else {
-          // No authenticated user, redirect
+        if (!user) {
           window.location.href = '/login';
+          return;
         }
+
+        const userDoc = await getDoc(doc(db, "users", user.uid));
+        setUserData({
+          name: user.displayName || user.email?.split('@')[0] || 'User',
+          email: user.email || '',
+          userId: user.uid,
+          fullData: userDoc.exists() ? userDoc.data() : null,
+          error: null
+        });
       } catch (error) {
+        console.error("Dashboard error:", error);
         setUserData({
           name: '',
           email: '',
@@ -78,66 +62,44 @@ const DashboardLayout = () => {
       }
     });
 
-    return () => unsubscribe();
+    return unsubscribe;
   }, []);
-
-  const toggleSidebar = () => {
-    setIsSidebarOpen(prev => !prev);
-  };
 
   if (isLoading) {
     return (
       <div className="dashboard-loading">
-        <AiOutlineLoading3Quarters 
-          className="loading-spinner" 
-          size={40} 
-          aria-label="Loading"
-        />
+        <AiOutlineLoading3Quarters className="loading-spinner" size={40} />
         <p>Loading your dashboard...</p>
       </div>
     );
   }
 
-  if (userData.error && !userData.fullData) {
+  if (userData.error) {
     return (
       <div className="dashboard-error">
-        <h3>Authentication Error</h3>
+        <h3>Error Loading Dashboard</h3>
         <p>{userData.error}</p>
         <button 
-          className="retry-button"
           onClick={() => window.location.reload()}
-          aria-label="Retry loading dashboard"
+          className="retry-button"
         >
-          Try Again
+          Retry
         </button>
       </div>
     );
   }
 
-  // Only render the full UI when everything is loaded
   return (
     <div className={`dashboard-layout ${isMobile ? 'mobile' : 'desktop'}`}>
-      <Sidebar 
-        userName={userData.fullData?.firstName 
-          ? `${userData.fullData.firstName} ${userData.fullData.lastName || ''}`.trim() 
-          : userData.name}
+      <Sidebar
+        userName={userData.fullData?.firstName || userData.name}
         userEmail={userData.email}
         isOpen={isSidebarOpen}
-        isMobile={isMobile}
-        toggleSidebar={toggleSidebar}
+        toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
       />
       
-      <main 
-        className={`dashboard-main ${isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}
-        aria-live="polite"
-      >
-        <Outlet context={{ 
-          toggleSidebar,
-          userData: {
-            ...userData,
-            fullData: userData.fullData || {}
-          }
-        }} />
+      <main className={`dashboard-main ${isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
+        <Outlet context={{ userData }} />
       </main>
     </div>
   );

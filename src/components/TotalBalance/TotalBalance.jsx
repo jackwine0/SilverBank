@@ -1,21 +1,22 @@
 import React from "react";
 import CountUp from "react-countup";
 import DoughnutChart from "../DoughnutChart";
-import mockData from "../../mockData"; // Default import
-import "./TotalBalance.css"; // Import the CSS
+import "./TotalBalance.css";
+import userBankData from "../../mock/userBankData"; // adjust path as needed
 
-const TotalBalance = ({ 
-  accounts = [], 
-  totalBalance = null, 
-  totalBanks = null 
-}) => {
-  // Use mock data from the imported mockData
-  const displayAccounts = accounts.length ? accounts : mockData.banks.map(bank => ({
-    name: bank.name,
-    balance: bank.balance,
-  }));
+const TotalBalance = ({ accounts = [], totalBalance = null, totalBanks = null }) => {
+  // If no accounts passed as prop, flatten the mock data's bank accounts
+  const displayAccounts = accounts.length
+    ? accounts
+    : userBankData.banks.flatMap((bank) =>
+        bank.accounts.map((account) => ({
+          name: `${bank.name} ••••${account.mask}`,
+          balance: account.balance.current,
+        }))
+      );
 
-  const displayTotalBanks = totalBanks || displayAccounts.length;
+  const displayTotalBanks = totalBanks || userBankData.banks.length;
+
   const displayTotalBalance = totalBalance || 
     displayAccounts.reduce((sum, acc) => sum + acc.balance, 0);
 
@@ -28,10 +29,10 @@ const TotalBalance = ({
       <div className="text-content">
         <div className="bank-count">
           <h2>
-            {displayTotalBanks} Bank Account{displayTotalBanks !== 1 ? 's' : ''}
+            {displayTotalBanks} Bank Account{displayTotalBanks !== 1 ? "s" : ""}
           </h2>
           <p>
-            Connected across {displayAccounts.length} institution{displayAccounts.length !== 1 ? 's' : ''}
+            Connected across {displayAccounts.length} account{displayAccounts.length !== 1 ? "s" : ""}
           </p>
         </div>
 

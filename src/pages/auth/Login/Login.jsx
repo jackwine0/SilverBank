@@ -1,16 +1,13 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FiLoader, FiEye, FiEyeOff } from "react-icons/fi";
-import "./Login.css";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../../../firebase";
+import { auth } from "../../../firebase"; // Import your Firebase auth instance
 import Swal from "sweetalert2";
+import "./Login.css";
 
 const Login = () => {
-  const [formData, setFormData] = useState({ 
-    email: "", 
-    password: "" 
-  });
+  const [formData, setFormData] = useState({ email: "", password: "" });
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
@@ -18,24 +15,24 @@ const Login = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
     if (errors[name]) {
-      setErrors(prev => ({ ...prev, [name]: '' }));
+      setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
 
   const validateForm = () => {
     const newErrors = {};
     if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
+      newErrors.email = "Email is required";
     } else if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
-      newErrors.email = 'Invalid email format';
+      newErrors.email = "Invalid email format";
     }
     if (!formData.password) {
-      newErrors.password = 'Password is required';
+      newErrors.password = "Password is required";
     }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -44,44 +41,43 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
-
     setIsLoading(true);
 
     try {
-      await signInWithEmailAndPassword(auth, formData.email, formData.password);
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        formData.email,
+        formData.password
+      );
       
+      // Success - redirect to dashboard
       await Swal.fire({
-        title: 'Login Successful!',
-        text: 'You are being redirected to your dashboard',
-        icon: 'success',
-        confirmButtonColor: '#6A0DAD',
-        timer: 2000,
-        timerProgressBar: true,
-        showConfirmButton: false
+        title: "Login Successful!",
+        text: "Redirecting to your dashboard...",
+        icon: "success",
+        timer: 1500,
+        showConfirmButton: false,
       });
-      
       navigate("/dashboard");
 
     } catch (error) {
       console.error("Login error:", error);
+      let errorMessage = "Login failed. Please try again.";
       
-      let errorMessage = error.message;
-      if (error.code === 'auth/user-not-found') {
-        errorMessage = 'No account found with this email';
-      } else if (error.code === 'auth/wrong-password') {
-        errorMessage = 'Incorrect password';
-      } else if (error.code === 'auth/too-many-requests') {
-        errorMessage = 'Account temporarily locked due to many failed attempts';
+      if (error.code === "auth/user-not-found") {
+        errorMessage = "No account found with this email";
+      } else if (error.code === "auth/wrong-password") {
+        errorMessage = "Incorrect password";
+      } else if (error.code === "auth/too-many-requests") {
+        errorMessage = "Account temporarily locked due to many failed attempts";
       }
 
       await Swal.fire({
-        title: 'Login Failed',
+        title: "Login Failed",
         text: errorMessage,
-        icon: 'error',
-        confirmButtonColor: '#1F2A44',
-        confirmButtonText: 'Try Again'
+        icon: "error",
+        confirmButtonColor: "#6A0DAD",
       });
-      
     } finally {
       setIsLoading(false);
     }
@@ -91,35 +87,9 @@ const Login = () => {
     navigate("/signup");
   };
 
-  // Forgot password handler
   const handleForgotPassword = (e) => {
     e.preventDefault();
-    Swal.fire({
-      title: 'Reset Password',
-      html: `
-        <p>Enter your email to receive a password reset link</p>
-        <input type="email" id="email" class="swal2-input" placeholder="Your email">
-      `,
-      confirmButtonColor: '#6A0DAD',
-      showCancelButton: true,
-      confirmButtonText: 'Send Link',
-      preConfirm: () => {
-        const email = Swal.getPopup().querySelector('#email').value;
-        if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
-          Swal.showValidationMessage('Please enter a valid email');
-        }
-        return { email: email };
-      }
-    }).then((result) => {
-      if (result.isConfirmed) {
-        // Here you would typically send the reset email
-        Swal.fire(
-          'Email Sent!',
-          'Check your inbox for the password reset link',
-          'success'
-        );
-      }
-    });
+    navigate("/forgot-password");
   };
 
   return (
@@ -151,9 +121,11 @@ const Login = () => {
                 placeholder="your@email.com"
                 value={formData.email}
                 onChange={handleChange}
-                className={errors.email ? 'error' : ''}
+                className={errors.email ? "error" : ""}
               />
-              {errors.email && <span className="error-message">{errors.email}</span>}
+              {errors.email && (
+                <span className="error-message">{errors.email}</span>
+              )}
             </div>
 
             <div className="input-group">
@@ -166,10 +138,10 @@ const Login = () => {
                   placeholder="••••••••"
                   value={formData.password}
                   onChange={handleChange}
-                  className={errors.password ? 'error' : ''}
+                  className={errors.password ? "error" : ""}
                 />
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   className="toggle-password"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label="Toggle password visibility"
@@ -177,13 +149,19 @@ const Login = () => {
                   {showPassword ? <FiEyeOff /> : <FiEye />}
                 </button>
               </div>
-              {errors.password && <span className="error-message">{errors.password}</span>}
+              {errors.password && (
+                <span className="error-message">{errors.password}</span>
+              )}
             </div>
 
             <div className="form-options">
-              <a href="#forgot-password" className="forgot-password" onClick={handleForgotPassword}>
+              <button 
+                type="button" 
+                className="forgot-password" 
+                onClick={handleForgotPassword}
+              >
                 Forgot password?
-              </a>
+              </button>
             </div>
 
             <button type="submit" className="submit-btn" disabled={isLoading}>
@@ -199,8 +177,8 @@ const Login = () => {
 
             <div className="signup-redirect">
               Don't have an account?{" "}
-              <button 
-                type="button" 
+              <button
+                type="button"
                 className="signup-link"
                 onClick={handleSignupNavigation}
               >
@@ -211,26 +189,6 @@ const Login = () => {
         </div>
 
         <div className="login-hero-section">
-          <div className="hero-content">
-            <div className="hero-text">
-              <h3>Your Financial Freedom Starts Here</h3>
-              <p>Access world-class banking services with SilverBank</p>
-            </div>
-            <div className="hero-features">
-              <div className="feature">
-                <div className="feature-icon">✓</div>
-                <span>Secure 256-bit encryption</span>
-              </div>
-              <div className="feature">
-                <div className="feature-icon">✓</div>
-                <span>Real-time transaction alerts</span>
-              </div>
-              <div className="feature">
-                <div className="feature-icon">✓</div>
-                <span>24/7 customer support</span>
-              </div>
-            </div>
-          </div>
           <div className="hero-gradient"></div>
         </div>
       </div>

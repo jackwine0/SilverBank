@@ -146,6 +146,14 @@
   color: var(--accent2);
 }
 
+.form-options button {
+  background: none;
+  border: none;
+  color: var(--accent2);
+  cursor: pointer;
+  margin-right: 20px;
+}
+
 .form-options {
   display: flex;
   justify-content: flex-start;

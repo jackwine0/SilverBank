@@ -5,11 +5,7 @@ import { Chart as ChartJS, ArcElement, Tooltip } from 'chart.js';
 ChartJS.register(ArcElement, Tooltip);
 
 const DoughnutChart = ({ accounts }) => {
-  const mockAccounts = [
-    { name: "Chase", balance: 1250 },
-    { name: "Bank of America", balance: 750 },
-    { name: "Wells Fargo", balance: 1500 }
-  ];
+;
 
   const displayAccounts = accounts?.length ? accounts : mockAccounts;
 
@@ -44,7 +40,8 @@ const DoughnutChart = ({ accounts }) => {
         },
         bodyFont: {
           family: "'Inter', sans-serif",
-          size: 9
+          size: 9,
+          weight: '500',
         }
       }
     },

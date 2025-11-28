@@ -1,0 +1,50 @@
+/* Outline Variant */
+.plaid-link-button.primary {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 10px;
+  display: flex;
+  margin-bottom: 20px;
+
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.plaid-link-button.primary:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(31, 42, 68, 0.2);
+}
+
+/* Danger Variant */
+.plaid-link-button.danger {
+  background-color: #ff4d4f;
+  color: white;
+}
+.plaid-link-button.danger:hover {
+  background-color: #d9363e;
+}
+
+/* Success Variant */
+.plaid-link-button.success {
+  background-color: #28a745;
+  color: white;
+}
+.plaid-link-button.success:hover {
+  background-color: #218838;
+}
+
+/* Disabled Style (Optional Enhancement) */
+.plaid-link-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}

@@ -1,7 +1,7 @@
 import * as Sentry from "@sentry/react";
 
 Sentry.init({
-  dsn: "https://fadea0d10d0e88c2e3772e37aa76f915@o4509231615442946.ingest.de.sentry.io/4509231647752272",
+  dsn: import.meta.env.VITE_SENTRY_DSN,
   integrations: [
     Sentry.browserTracingIntegration(), // 👈 NEW way
     Sentry.replayIntegration(),          // 👈 (Optional) to record sessions like video replay

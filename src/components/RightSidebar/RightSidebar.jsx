@@ -1,10 +1,23 @@
-import React from 'react';
-import './RightSidebar.css';
-import BankCard from '../BankCard';
+import React from "react";
+import "./RightSidebar.css";
+import BankCard from "../BankCard";
+import userBankData from "../../mock/userBankData"; // adjust path to your mock data
 
 const RightSidebar = ({ user, mail, banks = [], isMobileVisible, onClose }) => {
+  // Use mock data if no banks passed in
+  const displayBanks = banks.length
+    ? banks
+    : userBankData.banks.flatMap((bank) =>
+        bank.accounts.map((account) => ({
+          id: `${bank.bankId}_${account.accountId}`,
+          name: bank.name,
+          accountNumber: `•••• ${account.mask}`,
+          balance: account.balance.current,
+        }))
+      );
+
   return (
-    <div className={`right-sidebar ${isMobileVisible ? 'mobile-visible' : ''}`}>
+    <div className={`right-sidebar ${isMobileVisible ? "mobile-visible" : ""}`}>
       {/* Header Banner */}
       <div className="right-banner">
         <img
@@ -26,8 +39,8 @@ const RightSidebar = ({ user, mail, banks = [], isMobileVisible, onClose }) => {
             />
           </div>
           <div className="profile-info">
-            <h3 className="profile-name">{user}</h3>
-            <p className="profile-email">{mail}</p>
+            <h3 className="profile-name">{user || "John Doe"}</h3>
+            <p className="profile-email">{mail || "user@example.com"}</p>
           </div>
         </div>
 
@@ -35,29 +48,31 @@ const RightSidebar = ({ user, mail, banks = [], isMobileVisible, onClose }) => {
         <div className="right-banks-section">
           <div className="banks-header">
             <h4>My Banks</h4>
-            <a href="/add-bank" className="add-bank-link">+ Add Bank</a>
+            <a href="/add-bank" className="add-bank-link">
+              + Add Bank
+            </a>
           </div>
 
-          {banks.length > 0 ? (
+          {displayBanks.length > 0 ? (
             <div className="bank-cards-wrapper">
-              {banks.map((bank, index) => (
+              {displayBanks.slice(0, 3).map((bank, index) => (
                 <div
                   key={bank.id || index}
                   className="bank-card-item"
                   style={{
-                    position: 'absolute',
+                    position: "absolute",
                     top: `${index * 20}px`,
                     left: `${index * 20}px`,
-                    zIndex: banks.length - index
+                    zIndex: displayBanks.length - index,
                   }}
                 >
                   <BankCard
                     bankName={bank.name}
-                    userName={user}
+                    userName={user || "John Doe"}
                     accountNumber={bank.accountNumber}
                     balance={bank.balance}
                     expireDate="12/28"
-                    cardType={index % 2 === 0 ? 'visa' : 'mastercard'}
+                    cardType={index % 2 === 0 ? "visa" : "mastercard"}
                   />
                 </div>
               ))}
@@ -70,7 +85,9 @@ const RightSidebar = ({ user, mail, banks = [], isMobileVisible, onClose }) => {
 
       {/* Close Button (Mobile) */}
       {isMobileVisible && (
-        <button className="right-sidebar-close-btn" onClick={onClose}>×</button>
+        <button className="right-sidebar-close-btn" onClick={onClose}>
+          ×
+        </button>
       )}
     </div>
   );

@@ -1,8 +1,5 @@
 /* Using your color scheme variables */
-.header-container {
-    text-align: left;
-    padding: 0.5rem 0; /* 24px */
-  }
+
   
   .header-title {
     font-size: 1.5rem; /* 24px */
@@ -32,9 +29,7 @@
   }
   
   /* Alternative with variables */
-  .header-container {
-    padding: var(--spacing-md) 0;
-  }
+ 
   
   .header-title, .header-greeting {
     color: var(--text-primary);
@@ -43,4 +38,5 @@
   .header-subtitle {
     color: var(--text-secondary);
     margin-top: var(--spacing-xs);
+    margin-bottom: var(--spacing-md) ;
   }

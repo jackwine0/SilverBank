@@ -5,7 +5,7 @@
   
   .main-content {
     flex: 1;
-    padding: 20px;
+    padding: 10px;
     margin-right: 300px; /* Match sidebar width */
   }
   
@@ -13,6 +13,7 @@
   @media (max-width: 768px) {
     .main-content {
       margin-right: 0;
+      margin-left: 60px;
       width: 100%;
     }
   }
