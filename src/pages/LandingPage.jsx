@@ -36,7 +36,7 @@ const LandingPage = () => {
             <Link to="/about" className="nav-item">About</Link>
             <div className="nav-actions">
               <Link to="/login" className="login-btn">Log in</Link>
-              <Link to="/signup" className="signup-btn">
+              <Link to="/signup" className="primary-cta">
                 Sign up <ArrowRight size={16} />
               </Link>
             </div>

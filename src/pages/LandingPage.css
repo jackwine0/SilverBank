@@ -230,7 +230,7 @@ body {
 }
 
 .primary-cta:hover {
-  background: var(--headline);
+  background: white;
   color: var(--button);
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
@@ -247,8 +247,8 @@ body {
 }
 
 .secondary-cta:hover {
-  background: var(--headline);
-  color: var(--button);
+  background: var(--button);
+  color: var(--button-text);
   transform: translateY(-2px);
 }
 
